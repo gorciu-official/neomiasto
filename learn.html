@@ -1,0 +1,206 @@
+<!--
+                  __                        
+   _      _____  / /________  ____ ___  ___ 
+  | | /| / / _ \/ / ___/ __ \/ __ `__ \/ _ \
+  | |/ |/ /  __/ / /__/ /_/ / / / / / /  __/
+  |__/|__/\___/_/\___/\____/_/ /_/ /_/\___/ 
+
+
+   Thank you for interest in my site, but I don't want you to clone code from
+   my website or use it as a base for yours.
+
+   If you want something similar use:
+    -> https://goblin-heart.net/sadgrl/projects/layout-builder/
+   featured by:
+    -> https://seafare.neocities.org
+   by which this template was inspired.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gorciu's corner: learn it!</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://iframe.chat/scripts/main.min.js"></script>
+    <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+    <div class="site">
+        <header class="row">
+            <img src="/assets/gorciu.png" alt="gorciu" style="height:64px;">
+            <p>gorciu's corner</p>
+            <img src="/assets/gorciu.png" alt="gorciu" style="height:64px;">
+        </header>
+        <div class="after-header">
+            <nav>
+                <h2>basics</h2>
+                <img src="/assets/home.gif" alt="home">
+                <a href="/">homepage</a>
+                <img src="/assets/wizard.gif" alt="me">
+                <a href="/about.html">about me</a>
+                <img src="/assets/cd.webp" alt="tools">
+                <a href="/tools.html">tools used by me</a>
+                <img src="/assets/book.gif" alt="book">
+                <a href="/guestbook.html">guestbook</a>
+                <img src="/assets/hibiscus.png" alt="flower">
+                <a href="/neighborhood.html">neighborhood</a>
+                <h2>personal</h2>
+                <img src="/assets/book2.gif" alt="second book of knowledge">
+                <a href="/blog.html">my blog</a>
+                <img src="/assets/projects.gif" alt="projects">
+                <a href="/projects.html">my projects</a>
+                <img src="/assets/heart.gif" alt="heart">
+                <a href="/shrines.html">my shrines</a>
+                <img src="/assets/projects.gif" alt="projects">
+                <a href="/desktop.html">my desktop [WIP]</a>
+                <h2>fun stuff</h2>
+                <img src="/assets/qmark.gif" alt="?">
+                <a href="/fun/quizzes.html">quizzes</a>
+                <img src="/assets/light.gif" alt="the light">
+                <a href="/fun/ideagen.html">idea generator</a>
+                <img src="/assets/cat.gif" alt="cats are awesome">
+                <a href="/fun/webpets.html">webpets [WIP]</a>
+                <h2>neocities</h2>
+                <img src="/assets/book.gif" alt="learning">
+                <a href="/learn.html">learn</a>
+                <img src="/assets/exclamation.gif" alt="it's important">
+                <a href="/blog/the-neocities-problem.html">manifesto</a>
+            </nav>
+            <main><style style="display:none;">
+    pre {
+        font-family: monospace;
+        background-color: lightcoral;
+        padding: 5px;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+        max-width: 100%;
+    }
+
+    pre * {
+        color: black;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+        max-width: 100%;
+    }
+</style>
+<h1>learn it!</h1>
+<hr>
+<img src="/assets/uc.png" alt="uc" style="max-width:100%;">
+<hr>
+<p>so... you want to make a website on neocities? i will try to guide you step by step.</p>
+<ul>
+    <li><a href="#section1">a few words before getting started</a></li>
+    <li><a href="#section2">making your first website</a></li>
+    <li><a href="#section3">writing text and adding images</a></li>
+    <li><a href="#section4">getting started with links</a></li>
+    <li><a href="#section5">publishing your site</a></li>
+    <li><a href="#lsection1">making your website consistent</a></li>
+</ul>
+<hr id="section1">
+<p>before i'll start, i want you to know some things. it will be quick, i promise.</p>
+<ul>
+    <li>websites on neocities often aren't consistent AND that's normal, because you do not have backend like PHP or new frontend like React with components, so don't worry about that; but if you still want to achieve 99% of consistency, see <a href="#lsection1">this section</a></li>
+    <li>unless you have a backend and on neocities you just don't have it, you can't restrict access to certain parts of your website. even doing secret html file will not protect you as it will display in built-in Neocities update log.</li>
+    <li>you can write for example in vim/notepad, but code editor is always better - i use <a href="https://code.visualstudio.com">vsc</a></li>
+</ul>
+<hr id="section2">
+<p>your website is written in XML-like language called HTML. there are a lot of courses online, but mine will try to as much as possible tailored to Neocities.</p>
+<p>you have to start with basic structure, which you can copy:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt; 
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>here's a quick explanation by lines (<a href="#section3">skip</a>)</p>
+<ul>
+    <li>the first line tells your browser that it views a HTML file. browsers often switch to the "legacy mode" (whatever it means) if the type header is pointing to HTML and there is no doctype. (don't worry about Content-Type header, Neocities handles this for you)</li>
+    <li>within the html tag (you will see what it is in the next line's explanation) you should provide the code of language you're using. if you donn't do that, you may mess up translation services.</li>
+    <li>then you have the beggining of head section. there are closable tags (like head) and unclosable (like img). with closable tags you can provide the elements and text inside; with unclosable you won't be able to do it - like with line breaks or images. head is one of the closable tags.</li>
+    <li>with meta tags you set properties for you website like seo description, embed title and more. meta tags are like metadata in mp3. you can also specify charset. if you don't want to break other languages' characters just set it always to utf 8.</li>
+    <li>inside title tag you can set a title for seo and a title of your browser card. you can also hide here small informations for desktop users, because mobile users just can't see it that easily.</li>
+    <li>then you have the body tag - which indicates elements that are visible on the user's screen and the end of html tag which should end your html file.</li>
+</ul>
+<p>always make sure this structure is present - you can mess up other languages, translations in the user browser, site title and switch to "legacy mode" in firefox whatever this means.</p>
+<hr id="section3">
+<p>you can write text like this:</p>
+<pre><code>&lt;p&gt;your text&lt;/p&gt;</code></pre>
+<p>you should use p tag (paragraph) for every line. if you need to add additional line break you have to insert unclosable br tag (break), outside the paragraph if possible. so this breaks a line:</p>
+<pre><code>&lt;br&gt;</code></pre>
+<p>but that's just writing text. what about... adding images? many websites are image-heavy and knowing how to insert an image is mandatory.</p>
+<p><b>warning</b>: store your images in a separate folder and unless you see someone is a Neocities supporter (find how to check it on google) don't hotlink, because it eats someone's bandwitch UNLESS someone gave a visible information that hotlinking is okay. supporter is likely okay because they have an enormus amount of bandwitch and you won't consome it that easily than on non-supporter accounts.</p>
+<pre><code>&lt;img alt=&quot;alternative text for people to which this image wont load; always insert it, even a blank text does a difference in your code being as standards wanted it to be (this alttext confirms im not good at english)&quot; src=&quot;/assets/img.png&quot;&gt;</code></pre>
+<p>and i need to stop for a while:</p>
+<ul>
+    <li>if your image starts with data: it means your code is messy, go and download that picture, save it and go to next instructions</li>
+    <li>if your image is somewhere you cannot guareentee where by the current position (for example using .. to go back), use / at the start - it will start from your domain/subdomain root</li>
+    <li>if your image is from https:// or http:// it means it's probably from another domain</li>
+    <li>otherwise your image will be relative to the file you're displaying it from (use / because Neocities makes /about.html -> /about and it does not work like that)</li>
+</ul>
+<p>that's how links work in html.</p>
+<hr id="section4">
+<p>so do you want to link to something? you just need to use a tag to make a hyperlink. this is how it looks like:</p>
+<pre><code>&lt;a href=&quot;https://gorciu.neocities.org&quot;&gt;check out the website that made me know html&lt;/a&gt;</code></pre>
+<p>and yes, you follow the same instructions about urls that you follow with linking images. and i forgot to mention - you can add images inside links. you can even add multiple images and images and a text. it just needs to be displayed to be clickable.</p>
+<hr id="section5">
+<p>you have the basics of a website. congratulations! now, you have to publish it and then, update regurarly.</p>
+<p>make sure you have a valid e-mail. you will need it a lot on Neocities - to apply to a webring you will need, you will need it to make a neocities account and you will need it for the guestbook. believe me - you will be checking your mail more times than ever before.</p>
+<p>then make an account on neocities - that's easy. just go to <a href="https://neocities.org/" target="_blank">neocities.org</a></p>
+<hr id="lsection1">
+<p>your website probably is not consistent. there are three ways to do it.</p>
+<p><b>number 1:</b></p>
+<p>this method will require your viewiers to have JS enabled</p>
+<ul>
+    <li>use everywhere the same CSS file</li>
+    <li>do HTML code injecting</li>
+</ul>
+<p>you can achieve the last by creating for example <i>components/navbar.html</i>, <i>components/footer.html</i> and one JS file that will be included in every single website (you should also include one CSS file).</p>
+<p>that's what you need to paste in JS file</p>
+<pre><code>if (document.readyState == 'loading') {
+    const YOUR_FIRST_COMPONENT = '/components/navbar.html';
+    // ^ change it to file you have to insert before the site content
+    const YOUR_LAST_COMPONENT = '/components/footer.html';
+    // ^ change it to file you have to insert after the site content
+
+    let fc;
+    let lc;
+    (async function () {
+        document.body.insertAdjacentHTML('afterbegin', await (await fetch(YOUR_FIRST_COMPONENT)).text());
+        document.body.insertAdjacentHTML('beforeend', await (await fetch(YOUR_LAST_COMPONENT)).text());
+    }) ();
+}
+</code></pre>
+<p>this is the code that will add navbar and footer in all of your sites with JS included</p>
+<p><b>number 2:</b></p>
+<p>you will not get url's for every page but it works.</p>
+<pre><code>&lt;style&gt;
+    .page {
+        display: none;
+    }
+    .page:target {
+        display: block;
+    }
+&lt;/style&gt;
+&lt;a href=&quot;#page1&quot;&gt;page1&lt;/a&gt;
+&lt;a href=&quot;#page2&quot;&gt;page2&lt;/a&gt;
+&lt;div class=&quot;page&quot; id=&quot;page1&quot;&gt;page 1&lt;/div&gt;
+&lt;div class=&quot;page&quot; id=&quot;page2&quot;&gt;page 2&lt;/div&gt;
+</code></pre>
+<p><b>number 3:</b> (advanced, used by me)</p>
+<p>you can create your own site generator or use something like 11ty. i won't show you how to do it since this tutorial would have 30 pages. but the effect is insane.</p></main>
+        </div>
+    </div>
+    <footer>
+        <div class="start" onclick="window.quitExternalWebsites()"><img src="/assets/win98.png" alt="win98" style="height:18px;"> Start</div>
+        <div class="buttons"><p>enable JavaScript to enable buttons here</p></div>
+        <div class="clock" title="It's my time; UTC +2 hours">19:16</div>
+    </footer>
+</body>
+</html>

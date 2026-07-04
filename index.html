@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gorciu's corner</title>
+    <link rel="stylesheet" href="/css/framepage.css">
+    <script>
+        // @ts-check
+        let prevPath = 'home';
+        let originalTitle = 'gorciu\'s corner';
+
+        /**
+         * @param {HTMLIFrameElement} frame
+         * @param {string} siteName
+         * @param {boolean} push
+         */
+        function setFrameSite(frame, siteName, push = true) {
+            frame.src = `${siteName.replace(/^javascript:/i, '')}.html`;
+
+            if (push) {
+                const params = new URLSearchParams(window.location.search);
+                params.set('site', siteName);
+                const newSearch = '?' + params.toString().replace('%2F', '/');
+                history.pushState({ site: siteName }, '', newSearch);
+                prevPath = siteName;
+            }
+        }
+
+        /**
+         * @param {HTMLIFrameElement} frame
+         */
+        function updateURL(frame) {
+            try {
+                let path = prevPath;
+                try {
+                    const framePath = frame.contentWindow?.location?.pathname;
+                    if (framePath) path = framePath.replace(/\.html$/, '').replace(/^\/+/, '');
+
+                    const titleEl = document.head.querySelector('title');
+                    if (!titleEl) return;
+                    titleEl.textContent = `${frame.contentDocument?.title} - ${originalTitle}`;
+                } catch {}
+
+                if (path !== prevPath) {
+                    setFrameSite(frame, path);
+                }
+            } catch (e) {
+                console.error('URL update error:', e);
+            }
+        }
+
+        function init() {
+            /** @type {HTMLIFrameElement | null} */
+            const frame = document.querySelector('main iframe');
+            if (!frame) return;
+
+            document.querySelectorAll('a').forEach(/** @param {HTMLAnchorElement} link */ (link) => {
+                link.addEventListener('click', (e) => {
+                    if (link.href && link.target == 'main-content') {
+                        e.preventDefault();
+                        const url = new URL(link.href, location.origin);
+                        const siteName = url.pathname.replace(/\.html$/, '').replace(/^\/+/, '');
+                        setFrameSite(frame, siteName);
+                    }
+                });
+            })
+
+            const params = new URLSearchParams(window.location.search);
+            const site = params.get('site') || 'home';
+            prevPath = site;
+            frame.src = `${site}.html`;
+
+            frame.addEventListener('load', () => updateURL(frame));
+
+            window.addEventListener('popstate', (event) => {
+                const siteName = event.state?.site || new URLSearchParams(location.search).get('site') || 'home';
+                setFrameSite(frame, siteName, false);
+            });
+
+            setTimeout(() => {
+                const not = document.createElement('div');
+                not.innerHTML = 'Hi! I see you enjoy using my website! Do you want to leave a message in my <a href="guestbook.html" target="main-content">guestbook</a> and sign up to my <a href="fun/newsletter.html" target="main-content">newsletter</a>? <a href="javascript:document.querySelector(\'.notification-ad\').remove();">Dismiss the notification</a>.';
+                Object.assign(not.style, {
+                    position: 'fixed',
+                    bottom: '10px',
+                    right: '10px',
+                    backgroundColor: '#fff',
+                    maxWidth: '350px',
+                    wordWrap: 'break-word',
+                    padding: '10px',
+                    color: 'black'
+                });
+                const interv = setInterval(() => {
+                    not.style.bottom = `${Math.floor(Math.random() * 3 + 10)}px`;
+                    not.style.right = `${Math.floor(Math.random() * 3 + 10)}px`;
+                }, 5);
+                not.classList.add('notification-ad');
+                document.body.appendChild(not);
+            }, 5 * 60 * 1000)
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</head>
+<body>
+    <nav>
+        <img src="/img/home.gif" alt="home">
+        <a href="/home.html" target="main-content">home</a>
+
+        <img src="/img/earth.gif" alt="earth">
+        <a href="/universe.html" target="main-content">universe</a>
+
+        <img src="/img/wizard.gif" alt="wizard">
+        <a href="/about.html" target="main-content">about me</a>
+
+        <img src="/img/cd.webp" alt="cd">
+        <a href="/tools.html" target="main-content">tools i use</a>
+
+        <img src="/img/book.gif" alt="book">
+        <a href="/guestbook.html" target="main-content">guestbook</a>
+
+        <img src="/img/newspaper.gif" alt="newspaper">
+        <a href="/blog.html" target="main-content">my blog</a>
+
+        <img src="/img/projects.gif" alt="computer">
+        <a href="/projects.html" target="main-content">my projects</a>
+
+        <img src="/img/heart.gif" alt="lovee">
+        <a href="/shrines.html" target="main-content">my shrines</a>
+
+        <img src="/img/help-book.gif" alt="help book">
+        <a href="/fun/tips.html" target="main-content">tips 4 you</a>
+
+        <img src="/img/newspaper.gif" alt="newspaper">
+        <a href="/fun/newsletter.html" target="main-content">my newsletter</a>
+
+        <img src="/img/light.gif" alt="lightbulb">
+        <a href="/fun/ideagen.html" target="main-content">idea generator</a>
+
+        <img src="/img/book2.gif" alt="book">
+        <a href="/fun/young-writing.html" target="main-content">creations of younger me</a>
+        
+        <img src="/img/terminal.gif" style="margin:5px 0;" alt="hibiscus">
+        <a href="https://5chat.42web.io/" target="_blank">my imageboard</a>
+
+        <img src="/img/at.gif" alt="@ character">
+        <a href="/links/neighborhood.html" target="main-content">hyperlinks</a>
+
+        <div class="additional-info">
+            <p>You're the visitor number:</p>
+            <script type="text/javascript" src="https://counter.websiteout.com/js/2/0/20/0"></script>
+            <p>(<a href="https://neocities.org/site/gorciu" target="_blank">follow me</a>)</p>
+        </div>
+    </nav>
+    <main>
+        <iframe src="/home.html" frameborder="0" name="main-content"></iframe>
+    </main>
+</body>
+</html>

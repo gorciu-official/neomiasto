@@ -1,0 +1,335 @@
+:root {
+    --bg: #bf72ce;
+    --fg: black;
+    --sections: white;
+    --linksfg: #1e33a8;
+}
+
+@font-face {
+    font-family: 'abaddon_light';
+    src: url(/assets/abaddon_light-webfont.woff);
+}
+
+/* ===== RESET & GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    color: var(--fg);
+    background-color: var(--bg);
+    height: 100dvh;
+}
+
+head *, script, style {
+    display: none;
+}
+
+.site {
+    padding: 15px;
+    overflow: hidden;
+    min-height: calc(100dvh - 40px);
+    height: calc(100dvh - 40px);
+    max-height: calc(100dvh - 40px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+/* ===== LAYOUT UTILS ===== */
+.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.center2 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+/* ===== HEADER AND FOOTER ===== */
+header {
+    width: 70dvw;
+    padding: 10px;
+    border: 1px solid black;
+    background-color: var(--sections);
+    text-align: center;
+    justify-content: center;
+    border: 4px brown solid;
+}
+
+header p {
+    font-size: 48px;
+    margin: 0 10px;
+    font-family: monospace;
+}
+
+.after-header {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    width: 70dvw;
+    justify-content: center;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 40px;
+    width: 100%;
+    background-color: #C0C0C0;
+    border-top: 2px solid #FFFFFF;
+    border-bottom: 2px solid #808080;
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    font-family: Tahoma, sans-serif;
+    font-size: 14px;
+    flex-direction: row;
+}
+
+footer .start {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    background-color: #C0C0C0;
+    color: black;
+    padding: 4px 12px;
+    border-top: 2px solid #FFFFFF;
+    border-left: 2px solid #FFFFFF;
+    border-right: 2px solid #000000;
+    border-bottom: 2px solid #000000;
+    cursor: pointer;
+    margin-top: 2px;
+    margin-right: 8px;
+    user-select: none;
+}
+
+footer .start:active {
+    border-top: 2px solid #000000;
+    border-left: 2px solid #000000;
+    border-right: 2px solid #FFFFFF;
+    border-bottom: 2px solid #FFFFFF;
+    background-color: #808080;
+}
+
+footer .buttons {
+    flex-grow: 1;
+    display: flex;
+    gap: 5px;
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+footer .buttons p {
+    padding-left: 100%;
+    animation-fill-mode: forwards;
+}
+
+footer .buttons p:hover {
+    animation-play-state: paused !important;
+}
+
+@keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(var(--move-distance)); }
+}
+
+footer .buttons img {
+    margin-top: 10px;
+    margin-right: 5px;
+}
+
+footer .clock {
+    background-color: #C0C0C0;
+    padding: 4px 8px;
+    border-top: 2px solid #FFFFFF;
+    border-left: 2px solid #FFFFFF;
+    border-right: 2px solid #808080;
+    border-bottom: 2px solid #808080;
+}
+
+/* ===== MAIN STRUCTURE ===== */
+main, nav {
+    padding: 10px;
+    border: 1px solid black;
+    background-color: var(--sections);
+    display: block;
+    border: 4px brown solid;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: calc(100dvh - 70px - 86px - 5px);
+    max-height: calc(100dvh - 70px - 86px - 5px);
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 200px;
+    max-width: 200px;
+}
+
+nav * {
+    max-width: calc(200px - 20px);
+}
+
+main {
+    max-width: calc(100% - 205px);
+    flex-grow: 1;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1 {
+    font-family: 'abaddon_light';
+    font-size: 60px;
+    background-color: #3939ee;
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 5px;
+    color: white;
+    border-radius: 15px;
+}
+
+nav h2 {
+    text-align: center;
+    width: 100%;
+    font-size: 24px;
+    color: #333;
+    margin-top: 15px;
+}
+
+p {
+    margin-bottom: 5px;
+}
+
+nav a {
+    display: block;
+}
+
+a {
+    color: var(--linksfg);
+    text-decoration: none;
+}
+
+ul {
+    margin-left: 25px;
+    list-style: disc;
+}
+
+li {
+    list-style: inherit;
+}
+
+b, br, a, i, p img {
+    display: inline;
+}
+
+:not(nav) h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+/* ===== ELEMENTS ===== */
+hr {
+    display: block;
+    border: none;
+    height: 20px;
+    margin: 25px 0;
+    background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg"><path d="M0 10 Q 25 0 50 10 T 100 10" fill="transparent" stroke="lime" stroke-width="2"/></svg>') repeat-x;
+}
+
+.quote {
+    border-left: 5px solid #3939ee;
+    padding-left: 5px;
+}
+
+nav img, nav a {
+    display: block;
+}
+
+nav img {
+    height: 64px;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes animate1 {
+    0%   { transform: translateX(0); }
+    25%  { transform: translateX(-15px); }
+    50%  { transform: translateX(15px); }
+    100% { transform: translateX(0); }
+}
+
+#animate1 {
+    animation: animate1 1s infinite linear;
+    text-align: center;
+}
+
+/* ===== RESPONSIVE ===== */
+@media only screen and (max-width: 1050px) {
+    main {
+        max-width: calc(90dvw - 205px);
+    }
+
+    header, .after-header {
+        width: 90%;
+    }
+}
+
+@media only screen and (max-width: 800px) {
+    .site {
+        padding: 0;
+        height: 100dvh;
+        overflow-y: auto;
+        min-height: none;
+        max-height: none;
+    }
+
+    .after-header {
+        flex-direction: column;
+    }
+
+    nav, main {
+        min-width: 100%;
+        max-width: 100%;
+        min-height: none;
+        max-height: none;
+        overflow: visible;
+        border: none;
+    }
+
+    header, .after-header {
+        border: none;
+        width: 100dvw;
+    }
+
+    main {
+        order: 1;
+    }
+
+    nav {
+        order: 2;
+    }
+
+    footer {
+        display: none;
+    }
+}

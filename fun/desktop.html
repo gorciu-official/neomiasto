@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>gorciu's best desktop on the internet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes bodyflash {
+            0% { background-color: #4e1485; }
+            10% { background-color: #a3c723; }
+            20% { background-color: #721036; }
+            30% { background-color: #21ac82; }
+            40% { background-color: #272c15; }
+            50% { background-color: #c7239e; }
+            60% { background-color: #51ff00; }
+            70% { background-color: #5392e4; }
+            80% { background-color: #ffffff; }
+            90% { background-color: #000000; }
+            100% { background-color: #401444; }
+        }
+
+        body {
+            background-color: blue;
+            background-attachment: fixed;
+            animation: bodyflash 2s linear infinite;
+        }
+
+        .window {
+            position: absolute;
+            background-color: white;
+            width: 300px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.4);
+            z-index: 10;
+        }
+
+        .title-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2px 5px;
+            background-image: linear-gradient(90deg, #040b49, #4657f1);
+            user-select: none;
+            cursor: move;
+        }
+
+        .title-bar * {
+            color: white;
+        }
+
+        .title-bar img {
+            height: 16px;
+            pointer-events: none;
+        }
+
+        .window-content {
+            padding: 5px;
+            background-color: #ffffff;
+            color: black;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        class TheWindow {
+            constructor(title, content, x, y, reversed = false) {
+                this.windowEl = document.createElement('div');
+                this.windowEl.className = 'window';
+                this.windowEl.innerHTML = this.render(title, content);
+                document.body.appendChild(this.windowEl);
+                this.setPosition(x, y, reversed);
+                this.enableDrag(reversed);
+            }
+
+            render(title, content) {
+                return `
+                    <div class="title-bar">
+                        <div class="window-title">${title.trim()}</div>
+                        <img src="/img/window-buttons.png" alt="window controls">
+                    </div>
+                    <div class="window-content">${content}</div>
+                `;
+            }
+
+            setPosition(x, y, reversed) {
+                if (!reversed) {
+                    this.windowEl.style.left = `${x}px`;
+                    this.windowEl.style.top = `${y}px`;
+                } else {
+                    this.windowEl.style.right = `${x}px`;
+                    this.windowEl.style.bottom = `${y}px`;
+                }
+            }
+
+            enableDrag(reversed) {
+                const titleBar = this.windowEl.querySelector('.title-bar');
+                if (!titleBar) return;
+
+                let isDragging = false;
+                let offsetX = 0;
+                let offsetY = 0;
+
+                const onMouseMove = (e) => {
+                    if (!isDragging) return;
+                    if (!reversed) {
+                        this.windowEl.style.left = `${e.clientX - offsetX}px`;
+                        this.windowEl.style.top = `${e.clientY - offsetY}px`;
+                    } else {
+                        const vw = window.innerWidth;
+                        const vh = window.innerHeight;
+                        this.windowEl.style.right = `${vw - e.clientX - (this.windowEl.offsetWidth - offsetX)}px`;
+                        this.windowEl.style.bottom = `${vh - e.clientY - (this.windowEl.offsetHeight - offsetY)}px`;
+                    }
+                };
+
+                const onMouseUp = () => {
+                    isDragging = false;
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.removeEventListener('mouseup', onMouseUp);
+                };
+
+                titleBar.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    const rect = this.windowEl.getBoundingClientRect();
+                    offsetX = e.clientX - rect.left;
+                    offsetY = e.clientY - rect.top;
+                    document.addEventListener('mousemove', onMouseMove);
+                    document.addEventListener('mouseup', onMouseUp);
+                });
+            }
+        }
+
+        new TheWindow('💀 Virus detected', 'Your system is infected. Please call tech support at 1-800-FIX-VIRUS.', 100, 100);
+        new TheWindow('🛑 System Error', 'An unknown error occurred. Please restart your computer.', 250, 10, true);
+    </script>
+</body>
+</html>

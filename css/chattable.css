@@ -1,0 +1,13 @@
+header {
+    display: none;
+}
+
+.msgWrapper {
+    background-color: #3939ee;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+
+.msgWrapper * {
+    color: white;
+}
